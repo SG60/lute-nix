@@ -246,5 +246,9 @@ let
         license = licenses.mit;
       };
     };
+
+  lute-wrapped = pkgs.writeShellScriptBin "lute" ''
+    exec ${lute-pkg}/bin/lute --config ~/.config/lute/lute.yaml "$@"
+  '';
 in
-lute-pkg
+lute-wrapped

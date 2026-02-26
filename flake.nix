@@ -20,6 +20,7 @@
       {
         packages.default = pkgs.callPackage ./lute3.nix { };
         packages.lute3 = self.packages.${system}.default;
+        packages.lute3-wrapped = self.packages.${system}.default;
 
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
